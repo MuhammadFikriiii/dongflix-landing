@@ -275,12 +275,12 @@
         line-height: 1.6;
       }
       .previews {
-        column-count: 5;
-        column-gap: 12px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
       }
       .preview {
-        break-inside: avoid;
-        margin: 0 0 12px;
+        margin: 0;
         padding: 0;
         border: 1px solid #303746;
         border-radius: 8px;
@@ -289,8 +289,16 @@
       }
       .preview img {
         width: 100%;
+        aspect-ratio: 9 / 16;
         height: auto;
+        object-fit: cover;
+        object-position: top;
         display: block;
+      }
+      .preview figcaption {
+        padding: 9px 10px 11px;
+        color: var(--muted);
+        font-size: 12px;
       }
       .about {
         display: grid;
@@ -485,11 +493,8 @@
           border-top: 1px solid var(--line);
         }
         .previews {
-          column-count: 3;
-          column-gap: 10px;
-        }
-        .preview {
-          margin-bottom: 10px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
         }
         .dongtify-box {
           flex-direction: column;
@@ -533,7 +538,7 @@
           border-top: 0;
         }
         .previews {
-          column-count: 2;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
     </style>
@@ -563,9 +568,9 @@
               >
             </h1>
             <p class="hero-copy">
-              Temukan cerita favorit, lanjutkan dari progres terakhir, simpan
-              pilihanmu, dan nikmati pengalaman menonton yang nyaman di Android,
-              Android TV, Windows, maupun iOS.
+              Lanjutkan episode dari menit terakhir, ikuti leaderboard, ngobrol
+              dengan komunitas, dan lihat perjalanan menontonmu di DongFlix
+              Wrapped. Tersedia untuk Android, Android TV, Windows, dan iOS.
             </p>
             <div class="cta-row">
               <div class="download-choice">
@@ -647,8 +652,8 @@
           </div>
           <div class="product-window">
             <img
-              src="preview-1.jpeg"
-              alt="Tampilan beranda aplikasi DongFlix"
+              src="preview-1.png"
+              alt="DongFlix Wrapped menampilkan judul teratas pengguna"
             />
           </div>
         </div>
@@ -658,74 +663,94 @@
           <div class="heading-row">
             <h2 class="title">Lebih dari sekadar tempat mencari tontonan.</h2>
             <p class="lead">
-              DongFlix menyatukan fitur menonton, membaca, menyimpan progres,
-              dan berinteraksi dengan komunitas dalam satu aplikasi.
+              Dari menonton dan membaca sampai komunitas, sekte, serta
+              rangkuman aktivitas pribadimu, semuanya terhubung dalam DongFlix.
             </p>
           </div>
           <div class="features">
             <article class="feature">
               <span class="num">01</span>
-              <h3>Lanjutkan tontonan</h3>
+              <h3>Lanjutkan menonton</h3>
               <p>
-                Progress episode, film, dan bab disimpan agar kamu dapat kembali
-                ke bagian terakhir dengan cepat.
+                Kembali ke episode dan menit terakhir langsung dari Beranda,
+                lengkap dengan progres pemutaran.
               </p>
             </article>
             <article class="feature">
               <span class="num">02</span>
-              <h3>Bookmark pribadi</h3>
+              <h3>Leaderboard</h3>
               <p>
-                Simpan anime, donghua, film, atau novel untuk ditonton dan
-                dibaca nanti dari satu daftar.
+                Lihat peringkat penonton berdasarkan jumlah tontonan dan level
+                akun, termasuk tiga posisi teratas.
               </p>
             </article>
             <article class="feature">
               <span class="num">03</span>
-              <h3>Player fleksibel</h3>
+              <h3>Komunitas dan chat</h3>
               <p>
-                Pilih server, kualitas video, subtitle, layar penuh, Picture in
-                Picture, serta kontrol pemutaran.
+                Ikuti obrolan komunitas, beri komentar, dan berkirim pesan
+                pribadi dengan pengguna yang saling mengikuti.
               </p>
             </article>
             <article class="feature">
               <span class="num">04</span>
-              <h3>Unduh offline</h3>
+              <h3>Sekte dan misi</h3>
               <p>
-                Pilih kualitas video yang tersedia untuk diunduh dan lanjutkan
-                menonton saat koneksi terbatas.
+                Bergabung dengan sekte, kumpulkan kontribusi, dan selesaikan
+                misi bersama untuk memperoleh hadiah.
               </p>
             </article>
             <article class="feature">
               <span class="num">05</span>
-              <h3>Riwayat terpadu</h3>
+              <h3>Detail dan episode</h3>
               <p>
-                Periksa semua tontonan dan bacaan terakhir, lengkap dengan
-                status progres atau selesai.
+                Jelajahi sinopsis dan daftar episode, cari episode tertentu,
+                serta pilih episode untuk diunduh.
               </p>
             </article>
             <article class="feature">
               <span class="num">06</span>
-              <h3>Pembaca novel</h3>
+              <h3>Player fleksibel</h3>
               <p>
-                Cari bab, tandai bacaan terakhir, gunakan gulir otomatis, dan
-                lanjutkan dari progres tersimpan.
+                Pilih kualitas dan server, bagikan episode, gunakan mini player,
+                atau mulai nonton bareng.
               </p>
             </article>
             <article class="feature">
               <span class="num">07</span>
-              <h3>Komunitas sosial</h3>
+              <h3>Riwayat tontonan</h3>
               <p>
-                Tinggalkan komentar, kunjungi profil pengguna lain, dan lihat
-                aktivitas komunitas DongFlix.
+                Temukan lagi judul dan episode yang pernah dibuka, beserta
+                waktu tonton dan posisi terakhirnya.
               </p>
             </article>
             <article class="feature">
               <span class="num">08</span>
-              <h3>Misi harian</h3>
+              <h3>DongFlix Wrapped</h3>
               <p>
-                Selesaikan aktivitas harian untuk mengumpulkan XP dan menaikkan
-                level akunmu.
+                Lihat judul yang paling sering kamu tonton dan bagikan kartu
+                rangkuman tahunanmu.
               </p>
+            </article>
+            <article class="feature">
+              <span class="num">09</span>
+              <h3>Novel dan bookmark</h3>
+              <p>Cari novel, lanjutkan membaca bab, dan simpan judul favoritmu.</p>
+            </article>
+            <article class="feature">
+              <span class="num">10</span>
+              <h3>Profil dan afinitas</h3>
+              <p>Tampilkan profil, riwayat, favorit, komentar, serta lingkaran afinitasmu.</p>
+            </article>
+            <article class="feature">
+              <span class="num">11</span>
+              <h3>Unduhan offline</h3>
+              <p>Unduh episode dan pilih kualitas yang tersedia untuk ditonton nanti.</p>
+            </article>
+            <article class="feature">
+              <span class="num">12</span>
+              <h3>Pengaturan personal</h3>
+              <p>Atur resolusi, hemat data, auto skip intro, serta tema komentar dan profil.</p>
             </article>
           </div>
         </div>
@@ -733,51 +758,52 @@
       <section class="section" id="preview">
         <div class="wrap">
           <div class="heading-row">
-            <h2 class="title">Satu tampilan yang konsisten di setiap fitur.</h2>
+            <h2 class="title">Lihat DongFlix terbaru.</h2>
             <p class="lead">
-              Lihat seluruh pengalaman DongFlix, dari beranda dan detail
-              tontonan hingga riwayat, profil, dan pembaca novel.
+              Dari DongFlix Wrapped sampai pengaturan, berikut tampilan fitur
+              terbaru sesuai urutan pengalaman di aplikasi.
             </p>
           </div>
           <div class="previews">
             <figure class="preview">
-              <img src="preview-1.jpeg" alt="Beranda DongFlix" loading="lazy" />
+              <img src="preview-1.png" alt="DongFlix Wrapped: judul teratas" loading="lazy" />
+              <figcaption>DongFlix Wrapped</figcaption>
             </figure>
             <figure class="preview">
-              <img src="preview-2.jpeg" alt="Player DongFlix" loading="lazy" />
+              <img src="preview-2.png" alt="Beranda dengan lanjutkan menonton" loading="lazy" />
+              <figcaption>Beranda</figcaption>
             </figure>
             <figure class="preview">
-              <img
-                src="preview-3.jpeg"
-                alt="Detail dan episode DongFlix"
-                loading="lazy"
-              />
+              <img src="preview-3.png" alt="Leaderboard DongFlix" loading="lazy" />
+              <figcaption>Leaderboard</figcaption>
             </figure>
             <figure class="preview">
-              <img
-                src="preview-4.jpeg"
-                alt="Pencarian DongFlix"
-                loading="lazy"
-              />
+              <img src="preview-4.png" alt="Komunitas dan chat pribadi" loading="lazy" />
+              <figcaption>Komunitas</figcaption>
             </figure>
             <figure class="preview">
-              <img src="preview-5.jpeg" alt="Riwayat DongFlix" loading="lazy" />
+              <img src="preview-5.png" alt="Sekte dan misi bersama" loading="lazy" />
+              <figcaption>Sekte</figcaption>
             </figure>
             <figure class="preview">
-              <img
-                src="preview-6.jpeg"
-                alt="Bookmark DongFlix"
-                loading="lazy"
-              />
+              <img src="preview-6.png" alt="Pengaturan DongFlix" loading="lazy" />
+              <figcaption>Pengaturan</figcaption>
             </figure>
             <figure class="preview">
-              <img src="preview-7.jpeg" alt="Misi DongFlix" loading="lazy" />
+              <img src="preview-7.png" alt="Detail dan daftar episode" loading="lazy" />
+              <figcaption>Detail episode</figcaption>
             </figure>
             <figure class="preview">
-              <img src="preview-8.jpeg" alt="Profil DongFlix" loading="lazy" />
+              <img src="preview-8.png" alt="Pemutar video dan pilihan server" loading="lazy" />
+              <figcaption>Pemutar video</figcaption>
             </figure>
             <figure class="preview">
-              <img src="preview-9.jpeg" alt="Novel DongFlix" loading="lazy" />
+              <img src="preview-9.png" alt="Riwayat tontonan" loading="lazy" />
+              <figcaption>Riwayat</figcaption>
+            </figure>
+            <figure class="preview">
+              <img src="preview-10.png" alt="Pengaturan umum DongFlix" loading="lazy" />
+              <figcaption>Pengaturan umum</figcaption>
             </figure>
           </div>
         </div>
